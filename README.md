@@ -37,4 +37,9 @@ El prototipo **todavía no está conectado** al C++: replica sus reglas en JavaS
 Puente en Python, base de datos MySQL y publicación como app instalable (PWA).
 
 ## Integrantes
-(Completar con los nombres del equipo)
+ESCALANTE ECHEVARRÍA STHEFANO RAÚL (ENCARGADO)
+CARDENAS CABREJOS JEAN FRANCO
+GORDILLO HUAMANÍ CARLOS MIGUEL
+TASAYCO LOPEZ FABRICIO AXEL
+PAUCAR CUNYA SAMIRK DAYRON
+HUANCA ORTEGA JESÚS ÁNGEL
