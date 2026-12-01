@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FitSur Gimnasio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+[hidden] { display: none !important; }
+/* Layout: inicio tipo billetera móvil (cabecera de color con cuadrícula de accesos,
+   hoja blanca con tus visitas y dos botones grandes abajo). Las demás pantallas
+   se abren desde los accesos y se cierran con la flecha de volver. */
+:root {
+  --font-display: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --bg: #F2F4F8;
+  --surface: #FFFFFF;
+  --surface-2: #E8ECF4;
+  --ink: #101828;
+  --ink-2: #4A566B;
+  --line: #D8DEEA;
+  --accent: #2B54E0;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E1E8FF;
+
+  --hero: #2447C7;
+  --hero-ink: #FFFFFF;
+  --hero-ink-2: #D3DCFF;
+  --tile: #FFFFFF;
+  --tile-ink: #2447C7;
+
+  --good: #1B7F51;
+  --good-soft: #D9F1E5;
+  --warn: #9A6200;
+  --warn-soft: #FBEACB;
+  --bad: #B93232;
+  --bad-soft: #FADCDC;
+
+  --gl: max(16px, env(safe-area-inset-left, 0px));
+  --gr: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A101B; --surface: #121A2A; --surface-2: #1A2438; --ink: #EDF1F8; --ink-2: #9BA8BF;
+    --line: #25314A; --accent: #7F9DFF; --accent-ink: #0A101B; --accent-soft: #1C2A58;
+    --hero: #15204F; --hero-ink-2: #B7C4F5;
+    --good: #52C78F; --good-soft: #123527; --warn: #EBB655; --warn-soft: #3A2D11;
+    --bad: #F28585; --bad-soft: #421D1D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A101B; --surface: #121A2A; --surface-2: #1A2438; --ink: #EDF1F8; --ink-2: #9BA8BF;
+  --line: #25314A; --accent: #7F9DFF; --accent-ink: #0A101B; --accent-soft: #1C2A58;
+  --hero: #15204F; --hero-ink-2: #B7C4F5;
+  --good: #52C78F; --good-soft: #123527; --warn: #EBB655; --warn-soft: #3A2D11;
+  --bad: #F28585; --bad-soft: #421D1D;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg.ic { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Marco del teléfono ---------- */
+.device { display: flex; flex-direction: column; width: 100%; height: 100%; background: var(--bg); position: relative; overflow: hidden; }
+.note { display: none; }
+@media (min-width: 560px) {
+  body { display: grid; place-items: center; align-content: center; gap: 12px; padding: 24px 16px; }
+  .device { width: 390px; height: min(844px, calc(100% - 28px)); border: 1px solid var(--line); border-radius: 36px; }
+  .note { display: block; color: var(--ink-2); font-size: 12.5px; text-align: center; max-width: 390px; }
+}
+
+/* ---------- Cabecera de inicio ---------- */
+.hero { flex: none; background: var(--hero); color: var(--hero-ink); padding: 14px var(--gr) 38px var(--gl); display: flex; flex-direction: column; gap: 14px; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { width: 34px; height: 34px; border-radius: 10px; background: var(--tile); color: var(--tile-ink); display: grid; place-items: center; font: 700 19px/1 var(--font-display); }
+.brand-name { font: 700 24px/1 var(--font-display); text-transform: uppercase; letter-spacing: .01em; }
+.avatar-user { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); display: grid; place-items: center; font-weight: 600; font-size: 13px; flex: none; }
+.hero-hello h2 { margin: 0; font: 700 30px/1.05 var(--font-display); text-transform: uppercase; }
+.plan-chip { margin-top: 8px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: var(--hero-ink); font-size: 12.5px; font-weight: 500; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+.tile { display: flex; flex-direction: column; align-items: center; gap: 8px; background: none; border: 0; color: var(--hero-ink); padding: 0; }
+.tile-ico { width: 64px; height: 64px; border-radius: 18px; background: var(--tile); color: var(--tile-ink); display: grid; place-items: center; }
+.tile-ico svg { width: 30px; height: 30px; }
+.tile-lbl { font-size: 12.5px; font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance; }
+.tile:active .tile-ico { transform: scale(.95); }
+
+/* ---------- Barra superior de pantallas internas ---------- */
+.appbar { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px var(--gr) 8px calc(var(--gl) - 8px); }
+.back { width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; display: grid; place-items: center; }
+.back svg { width: 26px; height: 26px; }
+.appbar h1 { margin: 0; font: 700 26px/1 var(--font-display); text-transform: uppercase; letter-spacing: .01em; }
+
+/* ---------- Pantallas ---------- */
+.screens { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.screens.home { margin-top: -22px; border-radius: 22px 22px 0 0; background: var(--surface); position: relative; z-index: 1; }
+.screen { display: flex; flex-direction: column; gap: 14px; padding: 4px var(--gr) 24px var(--gl); }
+.screens.home .screen { padding-top: 18px; }
+.h2 { margin: 4px 0 0; font: 700 28px/1.05 var(--font-display); text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
+.sub { margin: 0; color: var(--ink-2); font-size: 13.5px; }
+.label { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.card-head h3 { margin: 0; font: 700 19px/1 var(--font-display); text-transform: uppercase; letter-spacing: .02em; }
+.link { background: none; border: 0; padding: 6px 0; color: var(--accent); font-weight: 600; font-size: 13.5px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Hoja de inicio ---------- */
+.aforo-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); text-align: left; }
+.aforo-row .gauge-info { flex: 1; }
+.aforo-row .chev { width: 20px; height: 20px; color: var(--ink-2); flex: none; }
+.list-head { display: flex; align-items: center; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.list-ico { width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.list-ico svg { width: 18px; height: 18px; }
+.list-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.amt { font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.amt.good { color: var(--good); } .amt.live { color: var(--accent); } .amt.muted { color: var(--ink-2); }
+
+/* ---------- Barra de acciones inferior ---------- */
+.actionbar { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 10px var(--gr) calc(12px + env(safe-area-inset-bottom, 0px)) var(--gl); background: var(--surface); border-top: 1px solid var(--line); position: relative; z-index: 2; }
+.big { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-radius: 14px; border: 2px solid var(--accent); font-weight: 700; font-size: 14.5px; letter-spacing: .02em; text-transform: uppercase; background: transparent; color: var(--accent); }
+.big svg { width: 24px; height: 24px; }
+.big.solid { background: var(--accent); color: var(--accent-ink); }
+
+/* ---------- Botones y campos ---------- */
+.btn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.mini { min-height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); font-size: 12.5px; font-weight: 600; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > span { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.input { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+.input::placeholder { color: var(--ink-2); opacity: .7; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.row-actions { display: flex; gap: 10px; }
+.row-actions .btn { flex: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 13.5px; font-weight: 500; }
+.chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Pills ---------- */
+.pill { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.lv-BAJO { background: var(--good-soft); color: var(--good); }
+.lv-MEDIO { background: var(--accent-soft); color: var(--accent); }
+.lv-CASI { background: var(--warn-soft); color: var(--warn); }
+.lv-LLENO { background: var(--bad-soft); color: var(--bad); }
+.st-PROGRAMADA { background: var(--surface-2); color: var(--ink-2); }
+.st-EN_GIMNASIO { background: var(--accent-soft); color: var(--accent); }
+.st-CUMPLIDA { background: var(--good-soft); color: var(--good); }
+
+/* ---------- Aforo (anillo) ---------- */
+.gauge { display: flex; align-items: center; gap: 16px; }
+.ring-wrap { position: relative; width: 132px; height: 132px; flex: none; }
+.ring-wrap.small { width: 72px; height: 72px; }
+.ring { width: 100%; height: 100%; display: block; }
+.ring-bg { fill: none; stroke: var(--surface-2); stroke-width: 10; }
+.ring-fg { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset .6s ease, stroke .3s; }
+.ring-fg.lv-BAJO { stroke: var(--good); } .ring-fg.lv-CASI { stroke: var(--warn); } .ring-fg.lv-LLENO { stroke: var(--bad); }
+.ring-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring-center b { font: 700 40px/1 var(--font-display); }
+.ring-wrap.small .ring-center b { font-size: 24px; }
+.ring-center small { color: var(--ink-2); font-size: 11.5px; }
+.ring-wrap.small .ring-center small { display: none; }
+.gauge-info { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.gauge-info p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
+.aforo-row .gauge-info { gap: 4px; align-items: flex-start; }
+
+.status { min-height: 20px; margin: 0; font-size: 13.5px; font-weight: 500; }
+.status.ok { color: var(--good); }
+.status.err { color: var(--bad); }
+#c-error:empty { display: none; }
+
+/* ---------- Franjas ---------- */
+.days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.day { flex: none; min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: 13px; font-weight: 600; text-transform: capitalize; }
+.day[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.slot { display: flex; flex-direction: column; gap: 5px; padding: 9px 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); text-align: left; }
+.slot b { font: 700 17px/1 var(--font-display); letter-spacing: .02em; }
+.slot small { font-size: 11px; color: var(--ink-2); line-height: 1.2; }
+.slot .meter { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+.slot .meter i { display: block; height: 100%; background: var(--accent); }
+.slot[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.slot:disabled { opacity: .45; cursor: not-allowed; }
+.slot.full .meter i { background: var(--bad); }
+
+/* ---------- Listas ---------- */
+.filters { display: flex; gap: 6px; overflow-x: auto; }
+.filters button { flex: none; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); font-size: 12.5px; font-weight: 600; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.list { list-style: none; margin: 12px 0 0; padding: 0; }
+.list-head + .list { margin-top: 0; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.row-main strong { font-size: 14.5px; }
+.row-main span { font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.row-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+.empty { margin: 16px 0 4px; text-align: center; color: var(--ink-2); font-size: 13.5px; }
+
+/* ---------- Entrenadores ---------- */
+.trainer { display: flex; flex-direction: column; gap: 10px; }
+.trainer-top { display: flex; gap: 12px; align-items: center; }
+.initials { width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; font: 700 17px/1 var(--font-display); flex: none; }
+.trainer-top h4 { margin: 0; font-size: 15px; }
+.trainer-top p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.score { margin-left: auto; text-align: right; flex: none; }
+.score b { font: 700 28px/1 var(--font-display); }
+.score small { display: block; font-size: 11px; color: var(--ink-2); }
+.bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 500; background: var(--surface-2); color: var(--ink-2); }
+.tag.hit { background: var(--good-soft); color: var(--good); font-weight: 600; }
+.weights { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); }
+
+/* ---------- Calorías ---------- */
+.result-big { display: flex; align-items: baseline; gap: 8px; }
+.result-big b { font: 700 56px/1 var(--font-display); }
+.result-big span { color: var(--ink-2); font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.stat { padding: 10px; border-radius: 12px; background: var(--bg); }
+.stat b { display: block; font: 700 21px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 11.5px; color: var(--ink-2); }
+.macros { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin: 14px 0 10px; gap: 2px; }
+.macros i { display: block; height: 100%; }
+.m-p { background: var(--accent); } .m-c { background: var(--good); } .m-g { background: var(--warn); }
+.macro-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12.5px; }
+.macro-legend div { display: flex; flex-direction: column; gap: 1px; }
+.macro-legend b { font-variant-numeric: tabular-nums; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.fine { font-size: 12px; color: var(--ink-2); margin: 0; }
+
+/* ---------- Aviso y hoja inferior ---------- */
+.toast { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100% - 32px); width: max-content; padding: 10px 16px; border-radius: 12px; background: var(--ink); color: var(--bg); font-size: 13.5px; font-weight: 500; z-index: 30; box-shadow: 0 6px 18px rgba(0,0,0,.2); text-align: center; }
+.device.is-home .toast { bottom: 96px; }
+.backdrop { position: absolute; inset: 0; background: rgba(8, 12, 22, .5); display: flex; align-items: flex-end; z-index: 40; }
+.sheet { width: 100%; background: var(--surface); border-radius: 22px 22px 0 0; padding: 18px var(--gr) calc(20px + env(safe-area-inset-bottom, 0px)) var(--gl); display: flex; flex-direction: column; gap: 14px; }
+.sheet h3 { margin: 0; font: 700 24px/1 var(--font-display); text-transform: uppercase; }
+.plan { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); text-align: left; width: 100%; }
+.plan b { font: 700 20px/1 var(--font-display); text-transform: uppercase; display: block; }
+.plan span { font-size: 12.5px; color: var(--ink-2); }
+.plan em { font: 700 22px/1 var(--font-display); font-style: normal; font-variant-numeric: tabular-nums; }
+.plan.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+
+.sim { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--ink-2); }
+.switch { position: relative; width: 46px; height: 28px; flex: none; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.switch i { position: absolute; inset: 0; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); transition: background .2s; }
+.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink-2); transition: transform .2s, background .2s; }
+.switch input:checked + i { background: var(--accent); border-color: var(--accent); }
+.switch input:checked + i::after { transform: translateX(18px); background: var(--accent-ink); }
+.switch input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-fg, .switch i, .switch i::after { transition: none; }
+  .tile:active .tile-ico { transform: none; }
+}
+</style>
+
+</head>
+<body>
+<div class="device is-home" id="device">
+
+  <!-- ================= CABECERA DE INICIO ================= -->
+  <header class="hero" id="hero">
+    <div class="hero-top">
+      <div class="brand"><div class="logo" aria-hidden="true">F</div><span class="brand-name">FitSur</span></div>
+      <div class="avatar-user" aria-label="Socia Valeria, código SOC014">VM</div>
+    </div>
+    <div class="hero-hello">
+      <h2>Hola, Valeria</h2>
+      <button class="plan-chip" data-plan-open="1">Plan trimestral · vence en <span id="vence-dias">23</span> días</button>
+    </div>
+    <div class="tiles">
+      <button class="tile" data-go="aforo"><span class="tile-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.8 0 4.5 1.8 4.5 4.5"/></svg></span><span class="tile-lbl">Aforo en vivo</span></button>
+      <button class="tile" data-go="aforo" data-scroll="card-programar"><span class="tile-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="tile-lbl">Programar visita</span></button>
+      <button class="tile" data-go="entrenadores"><span class="tile-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></span><span class="tile-lbl">Elegir entrenador</span></button>
+      <button class="tile" data-go="calorias"><span class="tile-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.4 1.2 1 1.8 1.8 2C10.6 8 11 5.5 12 3z"/></svg></span><span class="tile-lbl">Calcular calorías</span></button>
+      <button class="tile" data-plan-open="1"><span class="tile-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="tile-lbl">Mi plan</span></button>
+      <button class="tile" data-go="aforo" data-scroll="card-tabla"><span class="tile-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h12M8 12h12M8 17h12"/><circle cx="4.5" cy="7" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17" r="1"/></svg></span><span class="tile-lbl">Asistencias de hoy</span></button>
+    </div>
+  </header>
+
+  <!-- ================= BARRA DE PANTALLAS INTERNAS ================= -->
+  <header class="appbar" id="appbar" hidden>
+    <button class="back" id="btn-back" aria-label="Volver al inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 id="titulo"></h1>
+  </header>
+
+  <main class="screens home" id="screens">
+
+    <!-- ================= INICIO ================= -->
+    <section class="screen" id="s-inicio">
+      <button class="aforo-row" data-go="aforo" aria-label="Ver aforo en detalle">
+        <div class="ring-wrap small" data-ring>
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73" transform="rotate(-90 60 60)"/></svg>
+          <div class="ring-center"><b class="num" data-n>0</b><small>de <span data-max></span></small></div>
+        </div>
+        <div class="gauge-info">
+          <span class="label">Aforo ahora</span>
+          <span class="pill" data-nivel></span>
+          <p data-resumen></p>
+        </div>
+        <svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <div>
+        <div class="list-head">
+          <span class="list-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h12M8 12h12M8 17h12"/><circle cx="4.5" cy="7" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17" r="1"/></svg></span>
+          <h3>Tus visitas</h3>
+        </div>
+        <ul class="list" id="mis-visitas"></ul>
+      </div>
+    </section>
+
+    <!-- ================= AFORO ================= -->
+    <section class="screen" id="s-aforo" hidden>
+      <div>
+        <h2 class="h2">Aforo en tiempo real</h2>
+        <p class="sub">Cualquier socio registra su entrada y su salida con su código.</p>
+      </div>
+
+      <div class="card">
+        <div class="gauge">
+          <div class="ring-wrap" data-ring>
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73" transform="rotate(-90 60 60)"/></svg>
+            <div class="ring-center"><b class="num" data-n>0</b><small>de <span data-max></span></small></div>
+          </div>
+          <div class="gauge-info">
+            <span class="label">Personas dentro</span>
+            <span class="pill" data-nivel></span>
+            <p data-resumen></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Registrar asistencia</h3></div>
+        <label class="field"><span>Código de socio</span>
+          <input class="input" id="codigo" value="SOC014" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej. SOC014">
+        </label>
+        <div class="row-actions" style="margin-top:12px">
+          <button class="btn primary" id="btn-entrada">Registrar entrada</button>
+          <button class="btn" id="btn-salida">Registrar salida</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite" style="margin-top:10px"></p>
+      </div>
+
+      <div class="card" id="card-programar">
+        <div class="card-head"><h3>Programar visita</h3><span class="sub" id="prog-cupos"></span></div>
+        <div class="days" id="days" role="group" aria-label="Día de la visita"></div>
+        <div class="slots" id="slots" style="margin-top:12px" role="group" aria-label="Franja horaria"></div>
+        <div class="grid2" style="margin-top:12px;align-items:end">
+          <label class="field"><span>Minutos</span>
+            <select class="input" id="min"><option>00</option><option>15</option><option>30</option><option>45</option></select>
+          </label>
+          <button class="btn primary" id="btn-programar">Programar</button>
+        </div>
+        <p class="fine" style="margin-top:10px">Cada franja tiene como máximo tantas visitas programadas como el aforo del gimnasio.</p>
+      </div>
+
+      <div class="card" id="card-tabla">
+        <div class="card-head"><h3>Asistencias de hoy</h3><span class="sub num" id="tabla-count"></span></div>
+        <div class="filters" id="filters" role="group" aria-label="Filtrar por estado">
+          <button data-f="todos" aria-pressed="true">Todas</button>
+          <button data-f="EN_GIMNASIO" aria-pressed="false">Dentro</button>
+          <button data-f="PROGRAMADA" aria-pressed="false">Programadas</button>
+          <button data-f="CUMPLIDA" aria-pressed="false">Cumplidas</button>
+        </div>
+        <ul class="list" id="tabla"></ul>
+        <div style="text-align:center"><button class="link" id="btn-mas" hidden>Ver más</button></div>
+      </div>
+
+      <div class="card sim">
+        <span>Simular movimiento de socios (para la demo)</span>
+        <label class="switch"><input type="checkbox" id="sim" aria-label="Simular movimiento"><i></i></label>
+      </div>
+      <button class="link" id="btn-reset" style="align-self:center">Restablecer datos de ejemplo</button>
+    </section>
+
+    <!-- ================= ENTRENADORES ================= -->
+    <section class="screen" id="s-entrenadores" hidden>
+      <div>
+        <h2 class="h2">Tu entrenador ideal</h2>
+        <p class="sub">Cuéntanos qué buscas y los ordenamos por compatibilidad.</p>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:14px">
+        <fieldset style="border:0;padding:0;margin:0"><legend class="label" style="margin-bottom:8px">Objetivo</legend>
+          <div class="chips" id="pf-obj">
+            <label class="chip"><input type="radio" name="obj" value="peso" checked><span>Bajar de peso</span></label>
+            <label class="chip"><input type="radio" name="obj" value="musculo"><span>Ganar músculo</span></label>
+            <label class="chip"><input type="radio" name="obj" value="resistencia"><span>Resistencia</span></label>
+            <label class="chip"><input type="radio" name="obj" value="movilidad"><span>Movilidad</span></label>
+          </div>
+        </fieldset>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="label" style="margin-bottom:8px">Horario</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="turno" value="manana"><span>Mañana</span></label>
+            <label class="chip"><input type="radio" name="turno" value="tarde" checked><span>Tarde</span></label>
+            <label class="chip"><input type="radio" name="turno" value="noche"><span>Noche</span></label>
+          </div>
+        </fieldset>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="label" style="margin-bottom:8px">Estilo de entrenamiento</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="estilo" value="motivador" checked><span>Motivador</span></label>
+            <label class="chip"><input type="radio" name="estilo" value="tecnico"><span>Técnico</span></label>
+            <label class="chip"><input type="radio" name="estilo" value="tranquilo"><span>Tranquilo</span></label>
+          </div>
+        </fieldset>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="label" style="margin-bottom:8px">Tu nivel</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="nivel" value="principiante" checked><span>Principiante</span></label>
+            <label class="chip"><input type="radio" name="nivel" value="intermedio"><span>Intermedio</span></label>
+            <label class="chip"><input type="radio" name="nivel" value="avanzado"><span>Avanzado</span></label>
+          </div>
+        </fieldset>
+        <div class="weights" aria-label="Peso de cada criterio"><span>Objetivo 40</span><span>Horario 25</span><span>Estilo 20</span><span>Nivel 15</span><span>= 100 puntos</span></div>
+      </div>
+
+      <div id="trainers" style="display:flex;flex-direction:column;gap:12px"></div>
+      <p class="fine">Entrenadores y horarios de ejemplo para el prototipo.</p>
+    </section>
+
+    <!-- ================= CALORÍAS ================= -->
+    <section class="screen" id="s-calorias" hidden>
+      <div>
+        <h2 class="h2">Calculadora de calorías</h2>
+        <p class="sub">Estima tu gasto diario y cómo repartir tus macros.</p>
+      </div>
+
+      <form class="card" id="calc" style="display:flex;flex-direction:column;gap:12px" novalidate>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="label" style="margin-bottom:8px">Sexo</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="sexo" value="m" checked><span>Mujer</span></label>
+            <label class="chip"><input type="radio" name="sexo" value="h"><span>Hombre</span></label>
+          </div>
+        </fieldset>
+        <div class="grid3">
+          <label class="field"><span>Edad</span><input class="input num" id="c-edad" type="number" inputmode="numeric" min="14" max="90" value="21"></label>
+          <label class="field"><span>Peso (kg)</span><input class="input num" id="c-peso" type="number" inputmode="decimal" min="30" max="250" step="0.1" value="58"></label>
+          <label class="field"><span>Talla (cm)</span><input class="input num" id="c-talla" type="number" inputmode="numeric" min="120" max="230" value="163"></label>
+        </div>
+        <label class="field"><span>Actividad semanal</span>
+          <select class="input" id="c-act">
+            <option value="1.2">Sedentaria (casi sin ejercicio)</option>
+            <option value="1.375">Ligera (1 a 3 días)</option>
+            <option value="1.55" selected>Moderada (3 a 5 días)</option>
+            <option value="1.725">Alta (6 a 7 días)</option>
+            <option value="1.9">Muy alta (doble turno)</option>
+          </select>
+        </label>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="label" style="margin-bottom:8px">Tu meta</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="meta" value="bajar"><span>Bajar peso</span></label>
+            <label class="chip"><input type="radio" name="meta" value="mantener" checked><span>Mantener</span></label>
+            <label class="chip"><input type="radio" name="meta" value="subir"><span>Subir peso</span></label>
+          </div>
+        </fieldset>
+        <button class="btn primary" type="submit">Calcular</button>
+        <p class="status err" id="c-error" role="alert"></p>
+      </form>
+
+      <div class="card" id="c-result" hidden>
+        <span class="label">Tu objetivo diario</span>
+        <div class="result-big"><b class="num" id="r-obj">0</b><span>kcal</span></div>
+        <p class="fine" id="r-meta" style="margin-top:4px"></p>
+        <div class="stats">
+          <div class="stat"><b class="num" id="r-tmb">0</b><span>Metabolismo basal</span></div>
+          <div class="stat"><b class="num" id="r-tdee">0</b><span>Gasto total</span></div>
+          <div class="stat"><b class="num" id="r-imc">0</b><span id="r-imc-cat">IMC</span></div>
+        </div>
+        <div class="macros" role="img" aria-label="Reparto de macronutrientes"><i class="m-p" id="b-p"></i><i class="m-c" id="b-c"></i><i class="m-g" id="b-g"></i></div>
+        <div class="macro-legend">
+          <div><span><i class="dot m-p"></i>Proteína</span><b id="g-p"></b></div>
+          <div><span><i class="dot m-c"></i>Carbohidratos</span><b id="g-c"></b></div>
+          <div><span><i class="dot m-g"></i>Grasas</span><b id="g-g"></b></div>
+        </div>
+        <p class="fine" style="margin-top:14px">Es una estimación con la fórmula de Mifflin-St Jeor, no un diagnóstico. Para un plan de alimentación, consulta a un nutricionista.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= ACCIONES PRINCIPALES ================= -->
+  <div class="actionbar" id="actionbar">
+    <button class="big" id="btn-prog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Programar</button>
+    <button class="big solid" id="btn-main"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" id="main-ico"><path d="M10 17l5-5-5-5M15 12H3M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg><span id="main-txt">Entrar</span></button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <div class="backdrop" id="backdrop" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+  </div>
+</div>
+<p class="note">Prototipo de la interfaz. Todos los datos (socios, entrenadores, precios) son de ejemplo y se reinician al recargar.</p>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     Datos y reglas (misma lógica que el módulo de aforo en C++)
+     ========================================================= */
+  var AFORO_MAX = 30;
+  var SIN = '--:--';
+  var USER = { codigo: 'SOC014', nombre: 'Valeria' };
+  var PLAN_RESTAN = 23;
+
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var hhmm = function (d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+  var ymd = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var addDays = function (d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var registros = [];
+  var fakeId = 200;
+
+  function R(codigo, fecha, prev, ent, sal, estado) {
+    return { codigo: codigo, fecha: fecha, prev: prev, ent: ent, sal: sal, estado: estado };
+  }
+
+  function seed() {
+    registros = [];
+    fakeId = 200;
+    var now = new Date(), t0 = ymd(now);
+    var mins = function (m) { return hhmm(new Date(now.getTime() - m * 60000)); };
+
+    [['SOC003', 12], ['SOC021', 25], ['SOC008', 33], ['SOC030', 41], ['SOC017', 55], ['SOC002', 62],
+     ['SOC045', 70], ['SOC011', 84], ['SOC026', 95], ['SOC039', 18], ['SOC052', 47]].forEach(function (p) {
+      registros.push(R(p[0], t0, SIN, mins(p[1]), SIN, 'EN_GIMNASIO'));
+    });
+    [['SOC007', 230, 150], ['SOC019', 210, 120], ['SOC033', 190, 100], ['SOC041', 175, 115], ['SOC060', 160, 105]].forEach(function (p) {
+      registros.push(R(p[0], t0, SIN, mins(p[1]), mins(p[2]), 'CUMPLIDA'));
+    });
+
+    // Historial de la socia de ejemplo
+    [[-1, '07:10', '08:25'], [-3, '18:40', '19:50'], [-4, '06:55', '07:40'], [-6, '19:05', '20:30']].forEach(function (p) {
+      registros.push(R(USER.codigo, ymd(addDays(now, p[0])), SIN, p[1], p[2], 'CUMPLIDA'));
+    });
+
+    // Visitas programadas: cantidad por hora (6:00 a 21:00)
+    var perfil = [3, 5, 7, 5, 3, 2, 2, 3, 4, 8, 14, 19, 30, 16, 9, 4];
+    for (var d = 0; d <= 3; d++) {
+      var f = ymd(addDays(now, d)), k = [1, 1, 0.7, 0.5][d];
+      for (var h = 6; h <= 21; h++) {
+        if (d === 0 && h <= now.getHours()) continue;
+        var n = Math.round(perfil[h - 6] * k);
+        if (d === 0) n = Math.min(n, 22);
+        if (d === 1 && h === 18) n = 29;   // mañana a las 18 queda un solo cupo, que usa la socia
+        for (var i = 0; i < n; i++) {
+          registros.push(R('SOC' + (fakeId++), f, pad(h) + ':' + pad((i * 15) % 60), SIN, SIN, 'PROGRAMADA'));
+        }
+      }
+    }
+    registros.push(R(USER.codigo, ymd(addDays(now, 1)), '18:30', SIN, SIN, 'PROGRAMADA'));
+  }
+
+  function validarCodigo(raw) {
+    var c = String(raw || '').trim().toUpperCase();
+    return /^[A-Z0-9]{3,10}$/.test(c) ? c : null;
+  }
+  var ok = function (m) { return { ok: true, msg: m }; };
+  var err = function (m) { return { ok: false, msg: m }; };
+
+  var contarAdentro = function () { return registros.filter(function (r) { return r.estado === 'EN_GIMNASIO'; }).length; };
+  var buscarAdentro = function (c) { return registros.find(function (r) { return r.estado === 'EN_GIMNASIO' && r.codigo === c; }); };
+  var buscarProgramada = function (c, f) { return registros.find(function (r) { return r.estado === 'PROGRAMADA' && r.codigo === c && r.fecha === f; }); };
+  var reservasHora = function (f, hh) { return registros.filter(function (r) { return r.fecha === f && r.prev !== SIN && r.prev.slice(0, 2) === hh; }).length; };
+
+  function nivelDe(n) {
+    var pct = Math.floor(n * 100 / AFORO_MAX);
+    if (n >= AFORO_MAX) return { key: 'LLENO', txt: 'Lleno' };
+    if (pct >= 85) return { key: 'CASI', txt: 'Casi lleno' };
+    if (pct >= 50) return { key: 'MEDIO', txt: 'Medio' };
+    return { key: 'BAJO', txt: 'Bajo' };
+  }
+
+  function registrarEntrada(raw) {
+    var c = validarCodigo(raw);
+    if (!c) return err('Código inválido: usa de 3 a 10 letras o números.');
+    if (buscarAdentro(c)) return err('El socio ' + c + ' ya está dentro del gimnasio.');
+    if (contarAdentro() >= AFORO_MAX) return err('Aforo completo. Espera a que alguien salga.');
+    var now = new Date(), f = ymd(now), h = hhmm(now);
+    var p = buscarProgramada(c, f);
+    if (p) { p.ent = h; p.estado = 'EN_GIMNASIO'; }
+    else registros.push(R(c, f, SIN, h, SIN, 'EN_GIMNASIO'));
+    return ok('Entrada registrada: ' + c + ' a las ' + h + '.');
+  }
+
+  function registrarSalida(raw) {
+    var c = validarCodigo(raw);
+    if (!c) return err('Código inválido: usa de 3 a 10 letras o números.');
+    var r = buscarAdentro(c);
+    if (!r) return err('El socio ' + c + ' no tiene una entrada abierta.');
+    r.sal = hhmm(new Date()); r.estado = 'CUMPLIDA';
+    return ok('Salida registrada: ' + c + ' a las ' + r.sal + '. Asistencia cumplida.');
+  }
+
+  function programar(raw, fecha, hora) {
+    var c = validarCodigo(raw);
+    if (!c) return err('Código inválido: usa de 3 a 10 letras o números.');
+    var now = new Date(), hoy = ymd(now);
+    if (fecha < hoy) return err('No se puede programar en una fecha pasada.');
+    if (fecha === hoy && hora < hhmm(now)) return err('Esa hora ya pasó.');
+    if (buscarProgramada(c, fecha)) return err('El socio ya tiene una asistencia programada para esa fecha.');
+    if (reservasHora(fecha, hora.slice(0, 2)) >= AFORO_MAX) return err('Esa franja horaria ya no tiene cupos.');
+    registros.push(R(c, fecha, hora, SIN, SIN, 'PROGRAMADA'));
+    return ok('Visita programada: ' + c + ' el ' + fecha + ' a las ' + hora + '.');
+  }
+
+  function marcarCumplida(r, ent, sal) {
+    var re = /^([01]\d|2[0-3]):[0-5]\d$/;
+    if (!re.test(ent) || !re.test(sal)) return err('Escribe las dos horas en formato HH:MM.');
+    if (sal < ent) return err('La salida no puede ser antes que la entrada.');
+    r.ent = ent; r.sal = sal; r.estado = 'CUMPLIDA';
+    return ok('Asistencia de ' + r.codigo + ' marcada como cumplida.');
+  }
+
+  /* =========================================================
+     Estado de la interfaz
+     ========================================================= */
+  var ui = { tab: 'inicio', filtro: 'todos', visibles: 8, dia: 0, slot: null, plan: 'trimestral' };
+  var TITULOS = { aforo: 'Aforo en vivo', entrenadores: 'Entrenador', calorias: 'Calorías' };
+
+  var toastTimer;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+  function setStatus(res) {
+    var s = $('#status');
+    s.textContent = res.msg;
+    s.className = 'status ' + (res.ok ? 'ok' : 'err');
+  }
+
+  /* ---------- Navegación ---------- */
+  function go(tab, scrollId) {
+    ui.tab = tab;
+    var home = tab === 'inicio';
+    $$('.screen').forEach(function (s) { s.hidden = s.id !== 's-' + tab; });
+    $('#hero').hidden = !home;
+    $('#actionbar').hidden = !home;
+    $('#appbar').hidden = home;
+    $('#screens').classList.toggle('home', home);
+    $('#device').classList.toggle('is-home', home);
+    if (!home) $('#titulo').textContent = TITULOS[tab];
+    $('#screens').scrollTop = 0;
+    if (tab === 'aforo') { renderSlots(); renderTabla(); }
+    renderInicio();
+    renderAforo();
+    if (scrollId) {
+      var el = document.getElementById(scrollId);
+      if (el) el.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  /* ---------- Aforo ---------- */
+  function renderAforo() {
+    var n = contarAdentro(), nv = nivelDe(n), pct = Math.floor(n * 100 / AFORO_MAX);
+    var libres = Math.max(AFORO_MAX - n, 0);
+    $$('[data-ring]').forEach(function (w) {
+      var fg = $('.ring-fg', w);
+      fg.setAttribute('stroke-dashoffset', (326.73 * (1 - Math.min(n / AFORO_MAX, 1))).toFixed(1));
+      fg.setAttribute('class', 'ring-fg lv-' + nv.key);
+      $('[data-n]', w).textContent = n;
+      $('[data-max]', w).textContent = AFORO_MAX;
+    });
+    $$('[data-nivel]').forEach(function (p) { p.textContent = nv.txt; p.className = 'pill lv-' + nv.key; });
+    $$('[data-resumen]').forEach(function (p) {
+      p.textContent = n >= AFORO_MAX ? 'No hay cupos ahora mismo.' : pct + '% de ocupación. Quedan ' + libres + ' lugares.';
+    });
+  }
+
+  function renderTabla() {
+    var hoy = ymd(new Date());
+    var todas = registros.filter(function (r) { return r.fecha === hoy; });
+    var orden = { EN_GIMNASIO: 0, PROGRAMADA: 1, CUMPLIDA: 2 };
+    var lista = todas.filter(function (r) { return ui.filtro === 'todos' || r.estado === ui.filtro; });
+    lista.sort(function (a, b) {
+      if (orden[a.estado] !== orden[b.estado]) return orden[a.estado] - orden[b.estado];
+      var ka = a.estado === 'PROGRAMADA' ? a.prev : a.ent, kb = b.estado === 'PROGRAMADA' ? b.prev : b.ent;
+      return a.estado === 'EN_GIMNASIO' ? kb.localeCompare(ka) : ka.localeCompare(kb);
+    });
+    $('#tabla-count').textContent = todas.length + ' registros';
+    var ul = $('#tabla');
+    ul.textContent = '';
+    if (!lista.length) {
+      var li = document.createElement('li'); li.className = 'empty'; li.textContent = 'No hay registros con este filtro.'; ul.appendChild(li);
+    }
+    lista.slice(0, ui.visibles).forEach(function (r) {
+      var li = document.createElement('li'); li.className = 'row';
+      var main = document.createElement('div'); main.className = 'row-main';
+      var st = document.createElement('strong'); st.textContent = r.codigo + (r.codigo === USER.codigo ? ' (tú)' : '');
+      var tm = document.createElement('span');
+      if (r.estado === 'PROGRAMADA') tm.textContent = 'Prevista ' + r.prev;
+      else tm.textContent = 'Entrada ' + r.ent + ' · Salida ' + (r.sal === SIN ? '—' : r.sal);
+      main.appendChild(st); main.appendChild(tm);
+      var side = document.createElement('div'); side.className = 'row-side';
+      var pill = document.createElement('span'); pill.className = 'pill st-' + r.estado;
+      pill.textContent = { PROGRAMADA: 'Programada', EN_GIMNASIO: 'En gimnasio', CUMPLIDA: 'Cumplida' }[r.estado];
+      side.appendChild(pill);
+      if (r.estado === 'EN_GIMNASIO' || r.estado === 'PROGRAMADA') {
+        var b = document.createElement('button'); b.className = 'mini'; b.dataset.code = r.codigo;
+        b.dataset.act = r.estado === 'EN_GIMNASIO' ? 'salida' : 'cumplida';
+        b.textContent = r.estado === 'EN_GIMNASIO' ? 'Marcar salida' : 'Marcar cumplida';
+        side.appendChild(b);
+      }
+      li.appendChild(main); li.appendChild(side); ul.appendChild(li);
+    });
+    $('#btn-mas').hidden = lista.length <= ui.visibles;
+  }
+
+  /* ---------- Franjas ---------- */
+  function fechaDia(i) { return ymd(addDays(new Date(), i)); }
+  function renderDias() {
+    var box = $('#days'); box.textContent = '';
+    for (var i = 0; i < 4; i++) {
+      var b = document.createElement('button'); b.className = 'day'; b.dataset.d = i;
+      var d = addDays(new Date(), i);
+      b.textContent = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : d.toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric' });
+      b.setAttribute('aria-pressed', String(ui.dia === i));
+      box.appendChild(b);
+    }
+  }
+  function renderSlots() {
+    renderDias();
+    var f = fechaDia(ui.dia), now = new Date(), box = $('#slots'); box.textContent = '';
+    for (var h = 6; h <= 21; h++) {
+      var hh = pad(h), res = reservasHora(f, hh), libres = Math.max(AFORO_MAX - res, 0);
+      var pasada = ui.dia === 0 && h < now.getHours();
+      var b = document.createElement('button'); b.className = 'slot' + (libres === 0 ? ' full' : '');
+      b.dataset.h = hh; b.disabled = pasada || libres === 0;
+      b.setAttribute('aria-pressed', String(ui.slot === hh && !b.disabled));
+      var t = document.createElement('b'); t.textContent = hh + ':00';
+      var m = document.createElement('span'); m.className = 'meter'; var i = document.createElement('i');
+      i.style.width = Math.min(res / AFORO_MAX * 100, 100) + '%'; m.appendChild(i);
+      var s = document.createElement('small'); s.textContent = pasada ? 'Ya pasó' : libres === 0 ? 'Sin cupos' : libres + ' libres';
+      b.appendChild(t); b.appendChild(m); b.appendChild(s); box.appendChild(b);
+    }
+    $('#prog-cupos').textContent = ui.slot ? 'Elegiste ' + ui.slot + ':' + $('#min').value : 'Elige una franja';
+  }
+
+  /* ---------- Inicio ---------- */
+  function etiquetaDia(f) {
+    var now = new Date();
+    if (f === ymd(now)) return 'Hoy';
+    if (f === ymd(addDays(now, 1))) return 'Mañana';
+    if (f === ymd(addDays(now, -1))) return 'Ayer';
+    return new Date(f + 'T12:00:00').toLocaleDateString('es-PE', { day: 'numeric', month: 'short' });
+  }
+  function duracion(ent, sal) {
+    var a = parseInt(ent.slice(0, 2), 10) * 60 + parseInt(ent.slice(3), 10);
+    var b = parseInt(sal.slice(0, 2), 10) * 60 + parseInt(sal.slice(3), 10);
+    var m = Math.max(b - a, 0), h = Math.floor(m / 60);
+    return h ? h + ' h ' + pad(m % 60) + ' min' : m + ' min';
+  }
+
+  function renderInicio() {
+    $('#vence-dias').textContent = PLAN_RESTAN;
+
+    var clave = function (r) { return r.fecha + (r.estado === 'PROGRAMADA' ? r.prev : r.ent); };
+    var mias = registros.filter(function (r) { return r.codigo === USER.codigo; })
+      .sort(function (a, b) { return clave(b).localeCompare(clave(a)); });
+    var ul = $('#mis-visitas'); ul.textContent = '';
+    if (!mias.length) {
+      var e = document.createElement('li'); e.className = 'empty'; e.textContent = 'Aún no tienes visitas. Registra tu primera entrada.'; ul.appendChild(e);
+    }
+    mias.slice(0, 6).forEach(function (r) {
+      var li = document.createElement('li'); li.className = 'row';
+      var main = document.createElement('div'); main.className = 'row-main';
+      var t = document.createElement('strong'); t.textContent = etiquetaDia(r.fecha);
+      var d = document.createElement('span');
+      d.textContent = r.estado === 'PROGRAMADA' ? 'Prevista ' + r.prev : 'Entrada ' + r.ent + (r.sal === SIN ? '' : ' · Salida ' + r.sal);
+      main.appendChild(t); main.appendChild(d);
+      var a = document.createElement('span'); a.className = 'amt';
+      if (r.estado === 'CUMPLIDA') { a.classList.add('good'); a.textContent = duracion(r.ent, r.sal); }
+      else if (r.estado === 'EN_GIMNASIO') { a.classList.add('live'); a.textContent = 'En curso'; }
+      else { a.classList.add('muted'); a.textContent = 'Programada'; }
+      li.appendChild(main); li.appendChild(a); ul.appendChild(li);
+    });
+
+    var dentro = !!buscarAdentro(USER.codigo);
+    $('#main-txt').textContent = dentro ? 'Salir' : 'Entrar';
+    $('#main-ico').innerHTML = dentro
+      ? '<path d="M14 7l-5 5 5 5M9 12h12M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/>'
+      : '<path d="M10 17l5-5-5-5M15 12H3M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/>';
+    $('#btn-main').setAttribute('aria-label', dentro ? 'Registrar mi salida' : 'Registrar mi entrada');
+  }
+
+  /* ---------- Entrenadores ---------- */
+  var ENTRENADORES = [
+    { n: 'Marco Salazar', e: 'Fuerza e hipertrofia', obj: ['musculo'], turno: ['manana', 'tarde'], estilo: 'tecnico', niveles: ['intermedio', 'avanzado'] },
+    { n: 'Lucía Paredes', e: 'Pérdida de peso y cardio', obj: ['peso', 'resistencia'], turno: ['manana'], estilo: 'motivador', niveles: ['principiante', 'intermedio'] },
+    { n: 'Andrés Quispe', e: 'Funcional y resistencia', obj: ['resistencia', 'peso'], turno: ['tarde', 'noche'], estilo: 'motivador', niveles: ['intermedio', 'avanzado'] },
+    { n: 'Rosa Huamán', e: 'Movilidad y recuperación', obj: ['movilidad'], turno: ['manana', 'tarde'], estilo: 'tranquilo', niveles: ['principiante', 'intermedio'] },
+    { n: 'Iván Ccori', e: 'Musculación inicial', obj: ['musculo', 'peso'], turno: ['noche'], estilo: 'tranquilo', niveles: ['principiante'] },
+    { n: 'Daniela Rojas', e: 'Entrenamiento general', obj: ['peso', 'musculo', 'resistencia'], turno: ['tarde', 'noche'], estilo: 'tecnico', niveles: ['principiante', 'intermedio'] }
+  ];
+  var ETQ = { peso: 'Bajar de peso', musculo: 'Ganar músculo', resistencia: 'Resistencia', movilidad: 'Movilidad',
+    manana: 'Mañana', tarde: 'Tarde', noche: 'Noche', motivador: 'Motivador', tecnico: 'Técnico', tranquilo: 'Tranquilo',
+    principiante: 'Principiante', intermedio: 'Intermedio', avanzado: 'Avanzado' };
+  var elegido = null;
+
+  function pref(name) { return ($('input[name="' + name + '"]:checked') || {}).value; }
+  function renderEntrenadores() {
+    var p = { obj: pref('obj'), turno: pref('turno'), estilo: pref('estilo'), nivel: pref('nivel') };
+    var lista = ENTRENADORES.map(function (t) {
+      var hit = { obj: t.obj.indexOf(p.obj) >= 0, turno: t.turno.indexOf(p.turno) >= 0, estilo: t.estilo === p.estilo, nivel: t.niveles.indexOf(p.nivel) >= 0 };
+      var score = (hit.obj ? 40 : 0) + (hit.turno ? 25 : 0) + (hit.estilo ? 20 : 0) + (hit.nivel ? 15 : 0);
+      return { t: t, hit: hit, score: score };
+    }).sort(function (a, b) { return b.score - a.score || a.t.n.localeCompare(b.t.n); });
+
+    var box = $('#trainers'); box.textContent = '';
+    lista.forEach(function (x, idx) {
+      var card = document.createElement('div'); card.className = 'card trainer';
+      var top = document.createElement('div'); top.className = 'trainer-top';
+      var ini = document.createElement('div'); ini.className = 'initials'; ini.textContent = x.t.n.split(' ').map(function (w) { return w[0]; }).join('');
+      var who = document.createElement('div'); who.style.minWidth = 0;
+      var h = document.createElement('h4'); h.textContent = x.t.n; var s = document.createElement('p'); s.textContent = x.t.e;
+      who.appendChild(h); who.appendChild(s);
+      var sc = document.createElement('div'); sc.className = 'score';
+      var sb = document.createElement('b'); sb.className = 'num'; sb.textContent = x.score; var sm = document.createElement('small'); sm.textContent = 'de 100';
+      sc.appendChild(sb); sc.appendChild(sm);
+      top.appendChild(ini); top.appendChild(who); top.appendChild(sc);
+
+      var bar = document.createElement('div'); bar.className = 'bar';
+      var bi = document.createElement('i'); bi.style.width = x.score + '%'; bar.appendChild(bi);
+
+      var tags = document.createElement('div'); tags.className = 'tags';
+      [['obj', x.t.obj.map(function (k) { return ETQ[k]; }).join(', ')], ['turno', x.t.turno.map(function (k) { return ETQ[k]; }).join(' y ')], ['estilo', ETQ[x.t.estilo]], ['nivel', x.t.niveles.map(function (k) { return ETQ[k]; }).join(', ')]]
+        .forEach(function (pair) {
+          var tg = document.createElement('span'); tg.className = 'tag' + (x.hit[pair[0]] ? ' hit' : '');
+          tg.textContent = (x.hit[pair[0]] ? 'Coincide · ' : '') + pair[1]; tags.appendChild(tg);
+        });
+
+      var btn = document.createElement('button'); btn.className = 'btn' + (elegido === x.t.n ? '' : (idx === 0 ? ' primary' : ''));
+      btn.dataset.coach = x.t.n; btn.textContent = elegido === x.t.n ? 'Tu entrenador' : 'Elegir a ' + x.t.n.split(' ')[0];
+      if (elegido === x.t.n) btn.disabled = true;
+      card.appendChild(top); card.appendChild(bar); card.appendChild(tags); card.appendChild(btn); box.appendChild(card);
+    });
+  }
+
+  /* ---------- Calorías ---------- */
+  var fmt = function (n) { return Math.round(n).toLocaleString('es-PE'); };
+  function calcular(e) {
+    e.preventDefault();
+    var sexo = pref('sexo'), meta = pref('meta');
+    var edad = parseFloat($('#c-edad').value), peso = parseFloat($('#c-peso').value), talla = parseFloat($('#c-talla').value);
+    var factor = parseFloat($('#c-act').value), msg = $('#c-error');
+    if (!(edad >= 14 && edad <= 90)) { msg.textContent = 'La edad debe estar entre 14 y 90 años.'; return; }
+    if (!(peso >= 30 && peso <= 250)) { msg.textContent = 'El peso debe estar entre 30 y 250 kg.'; return; }
+    if (!(talla >= 120 && talla <= 230)) { msg.textContent = 'La talla debe estar entre 120 y 230 cm.'; return; }
+    msg.textContent = '';
+
+    var tmb = 10 * peso + 6.25 * talla - 5 * edad + (sexo === 'h' ? 5 : -161);
+    var tdee = tmb * factor;
+    var obj = meta === 'bajar' ? tdee * 0.85 : meta === 'subir' ? tdee * 1.10 : tdee;
+    obj = Math.max(obj, tmb);
+    var prot = peso * (meta === 'bajar' ? 2.0 : 1.8);
+    var gras = obj * 0.25 / 9;
+    var carb = Math.max((obj - prot * 4 - gras * 9) / 4, 0);
+    var imc = peso / Math.pow(talla / 100, 2);
+    var cat = imc < 18.5 ? 'IMC · bajo peso' : imc < 25 ? 'IMC · normal' : imc < 30 ? 'IMC · sobrepeso' : 'IMC · obesidad';
+
+    $('#r-obj').textContent = fmt(obj);
+    $('#r-meta').textContent = meta === 'bajar' ? 'Déficit moderado de 15 % sobre tu gasto total.' : meta === 'subir' ? 'Superávit moderado de 10 % sobre tu gasto total.' : 'Igual a tu gasto total: mantienes tu peso.';
+    $('#r-tmb').textContent = fmt(tmb); $('#r-tdee').textContent = fmt(tdee);
+    $('#r-imc').textContent = imc.toFixed(1); $('#r-imc-cat').textContent = cat;
+    var kp = prot * 4, kc = carb * 4, kg = gras * 9, tot = kp + kc + kg;
+    $('#b-p').style.width = (kp / tot * 100) + '%'; $('#b-c').style.width = (kc / tot * 100) + '%'; $('#b-g').style.width = (kg / tot * 100) + '%';
+    $('#g-p').textContent = fmt(prot) + ' g · ' + Math.round(kp / tot * 100) + '%';
+    $('#g-c').textContent = fmt(carb) + ' g · ' + Math.round(kc / tot * 100) + '%';
+    $('#g-g').textContent = fmt(gras) + ' g · ' + Math.round(kg / tot * 100) + '%';
+    $('#c-result').hidden = false;
+  }
+
+  /* ---------- Hoja inferior ---------- */
+  function abrirHoja(html) {
+    $('#sheet').innerHTML = html;
+    $('#backdrop').hidden = false;
+    var f = $('#sheet button, #sheet input'); if (f) f.focus();
+  }
+  function cerrarHoja() { $('#backdrop').hidden = true; $('#sheet').textContent = ''; }
+
+  var PLANES = [
+    { k: 'mensual', n: 'Mensual', d: 'Renovación cada mes', p: 'S/ 90' },
+    { k: 'trimestral', n: 'Trimestral', d: 'Ahorras frente al mensual', p: 'S/ 240' },
+    { k: 'anual', n: 'Anual', d: 'El menor costo por mes', p: 'S/ 800' }
+  ];
+  function hojaPlanes() {
+    var h = '<h3 id="sheet-title">Tu plan</h3><p class="sub">Vence en ' + PLAN_RESTAN + ' días. Precios de ejemplo para el prototipo.</p>';
+    PLANES.forEach(function (p) {
+      h += '<button class="plan' + (ui.plan === p.k ? ' sel' : '') + '" data-plan="' + p.k + '"><div><b>' + p.n + '</b><span>' + p.d + '</span></div><em>' + p.p + '</em></button>';
+    });
+    h += '<button class="btn ghost" data-close="1">Cerrar</button>';
+    abrirHoja(h);
+  }
+  function hojaCumplida(r) {
+    var sal = r.prev ? pad(Math.min(parseInt(r.prev.slice(0, 2), 10) + 1, 23)) + r.prev.slice(2) : '08:00';
+    abrirHoja('<h3 id="sheet-title">Marcar cumplida</h3><p class="sub">Visita de ' + r.codigo + '. Indica las horas reales de entrada y salida.</p>' +
+      '<div class="grid2"><label class="field"><span>Entrada</span><input class="input num" id="h-ent" type="time" value="' + r.prev + '"></label>' +
+      '<label class="field"><span>Salida</span><input class="input num" id="h-sal" type="time" value="' + sal + '"></label></div>' +
+      '<p class="status err" id="h-err" role="alert"></p>' +
+      '<div class="row-actions"><button class="btn ghost" data-close="1">Cancelar</button><button class="btn primary" id="h-ok" data-code="' + r.codigo + '">Guardar</button></div>');
+  }
+
+  /* =========================================================
+     Eventos
+     ========================================================= */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('button'); if (!el) return;
+
+    if (el.dataset.planOpen) { hojaPlanes(); return; }
+    if (el.dataset.go) { go(el.dataset.go, el.dataset.scroll); return; }
+    if (el.id === 'btn-back') { go('inicio'); return; }
+    if (el.id === 'btn-prog') { go('aforo', 'card-programar'); return; }
+    if (el.id === 'btn-main') {
+      var res = buscarAdentro(USER.codigo) ? registrarSalida(USER.codigo) : registrarEntrada(USER.codigo);
+      toast(res.msg); afterChange(); return;
+    }
+    if (el.dataset.close) { cerrarHoja(); return; }
+    if (el.dataset.plan) {
+      ui.plan = el.dataset.plan; var pl = PLANES.filter(function (p) { return p.k === ui.plan; })[0];
+      cerrarHoja(); toast('Plan ' + pl.n.toLowerCase() + ' seleccionado'); return;
+    }
+    if (el.id === 'btn-entrada') { var r1 = registrarEntrada($('#codigo').value); setStatus(r1); if (r1.ok) toast('Entrada registrada'); afterChange(); return; }
+    if (el.id === 'btn-salida') { var r2 = registrarSalida($('#codigo').value); setStatus(r2); if (r2.ok) toast('Salida registrada'); afterChange(); return; }
+    if (el.id === 'btn-programar') {
+      if (!ui.slot) { setStatus(err('Elige primero una franja horaria.')); return; }
+      var r3 = programar($('#codigo').value, fechaDia(ui.dia), ui.slot + ':' + $('#min').value);
+      setStatus(r3); if (r3.ok) toast('Visita programada'); afterChange(); return;
+    }
+    if (el.id === 'btn-mas') { ui.visibles += 8; renderTabla(); return; }
+    if (el.id === 'btn-reset') { seed(); ui.slot = null; ui.visibles = 8; setStatus(ok('Datos de ejemplo restablecidos.')); afterChange(); return; }
+    if (el.id === 'h-ok') {
+      var rec = registros.find(function (r) { return r.estado === 'PROGRAMADA' && r.codigo === el.dataset.code && r.fecha === ymd(new Date()); });
+      var res2 = marcarCumplida(rec, $('#h-ent').value, $('#h-sal').value);
+      if (!res2.ok) { $('#h-err').textContent = res2.msg; return; }
+      cerrarHoja(); toast('Asistencia cumplida'); afterChange(); return;
+    }
+    if (el.dataset.act === 'salida') { var rr = registrarSalida(el.dataset.code); setStatus(rr); toast(rr.msg); afterChange(); return; }
+    if (el.dataset.act === 'cumplida') {
+      var rc = registros.find(function (r) { return r.estado === 'PROGRAMADA' && r.codigo === el.dataset.code && r.fecha === ymd(new Date()); });
+      if (rc) hojaCumplida(rc); return;
+    }
+    if (el.dataset.f) { ui.filtro = el.dataset.f; ui.visibles = 8; $$('#filters button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === el)); }); renderTabla(); return; }
+    if (el.dataset.d !== undefined && el.classList.contains('day')) { ui.dia = parseInt(el.dataset.d, 10); ui.slot = null; renderSlots(); return; }
+    if (el.classList.contains('slot')) { ui.slot = el.dataset.h; renderSlots(); return; }
+    if (el.dataset.coach) { elegido = el.dataset.coach; toast('Elegiste a ' + elegido); renderEntrenadores(); return; }
+  });
+
+  $('#backdrop').addEventListener('click', function (e) { if (e.target.id === 'backdrop') cerrarHoja(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#backdrop').hidden) cerrarHoja(); });
+  $('#min').addEventListener('change', renderSlots);
+  $('#pf-obj').closest('.card').addEventListener('change', renderEntrenadores);
+  $('#calc').addEventListener('submit', calcular);
+  $('#codigo').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#btn-entrada').click(); });
+
+  function afterChange() { renderAforo(); renderSlots(); renderTabla(); renderInicio(); }
+
+  /* ---------- Simulación de movimiento ---------- */
+  var simTimer = null, simId = 300;
+  $('#sim').addEventListener('change', function (e) {
+    clearInterval(simTimer);
+    if (!e.target.checked) return;
+    simTimer = setInterval(function () {
+      var n = contarAdentro(), dentro = registros.filter(function (r) { return r.estado === 'EN_GIMNASIO' && r.codigo !== USER.codigo; });
+      var entra = Math.random() < 0.55;
+      if (entra && n < AFORO_MAX) registrarEntrada('SOC' + (simId++));
+      else if (dentro.length) registrarSalida(dentro[Math.floor(Math.random() * dentro.length)].codigo);
+      afterChange();
+    }, 2500);
+  });
+
+  /* ---------- Arranque ---------- */
+  seed();
+  renderEntrenadores();
+  renderInicio();
+  renderAforo();
+  $('#c-result').hidden = true;
+})();
+</script>
+
+</body>
+</html>
